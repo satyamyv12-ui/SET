@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System | Sanaka Education Trust</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>SETGOI</h2>
+                <p>Sanaka Education Trust</p>
+            </div>
+
+            <div class="sidebar-menu">
+                <button class="nav-btn active" onclick="showSection('dashboard')">
+                    Dashboard
+                </button>
+
+                <button class="nav-btn" onclick="showSection('registration')">
+                    New Registration
+                </button>
+
+                <button class="nav-btn" onclick="showSection('students')">
+                    Student Records
+                </button>
+
+                <button class="nav-btn" onclick="showSection('cancel')">
+                    Admission Cancellation
+                </button>
+
+                <button class="nav-btn" onclick="showSection('cancelled')">
+                    Cancelled Students
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Student Management System</p>
+            </div>
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2 id="sectionTitle">Dashboard</h2>
+                    <p>Sanaka Education Trust</p>
+                </div>
+
+                <div class="admin-info">
+                    <span>Admin Panel</span>
+                </div>
+            </header>
+
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page-section active">
+
+                <div class="welcome-section">
+                    <h2>Welcome to Student Management System</h2>
+                    <p>Manage student registrations and admission records.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <h3>Total Students</h3>
+                        <h1 id="totalCount">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Active Students</h3>
+                        <h1 id="activeCount">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Cancelled Admissions</h3>
+                        <h1 id="cancelCount">0</h1>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+                    <h3>Recently Registered Students</h3>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Registration No.</th>
+                                    <th>Student Name</th>
+                                    <th>Course</th>
+                                    <th>Mobile</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentTable">
+                                <tr>
+                                    <td colspan="4">No records available</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- NEW REGISTRATION -->
+            <section id="registration" class="page-section">
+
+                <div class="content-card">
+                    <h3>New Student Registration</h3>
+                    <p>Enter the student's details carefully.</p>
+
+                    <form id="studentForm">
+
+                        <h4 class="form-heading">Personal Information</h4>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Student Name *</label>
+                                <input type="text" id="name" placeholder="Enter full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Father's Name *</label>
+                                <input type="text" id="father" placeholder="Enter father's name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Mother's Name</label>
+                                <input type="text" id="mother" placeholder="Enter mother's name">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Date of Birth *</label>
+                                <input type="date" id="dob" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Gender *</label>
+                                <select id="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="category">
+                                    <option value="">Select Category</option>
+                                    <option value="General">General</option>
+                                    <option value="OBC">OBC</option>
+                                    <option value="SC">SC</option>
+                                    <option value="ST">ST</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+
+                        <h4 class="form-heading">Contact Information</h4>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Mobile Number *</label>
+                                <input type="tel" id="mobile" placeholder="Enter mobile number" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="email" placeholder="Enter email">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Full Address *</label>
+                                <textarea id="address" placeholder="Enter full address" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="city" placeholder="Enter city">
+                            </div>
+
+                            <div class="form-group">
+                                <label>District</label>
+                                <input type="text" id="district" placeholder="Enter district">
+                            </div>
+
+                            <div class="form-group">
+                                <label>State</label>
+                                <input type="text" id="state" placeholder="Enter state">
+                            </div>
+
+                            <div class="form-group">
+                                <label>PIN Code</label>
+                                <input type="text" id="pin" placeholder="Enter PIN code">
+                            </div>
+
+                        </div>
+
+
+                        <h4 class="form-heading">Academic Information</h4>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Course *</label>
+                                <select id="course" required>
+                                    <option value="">Select Course</option>
+                                    <option value="B.Tech">B.Tech</option>
+                                    <option value="BCA">BCA</option>
+                                    <option value="BBA">BBA</option>
+                                    <option value="MBA">MBA</option>
+                                    <option value="MCA">MCA</option>
+                                    <option value="Diploma">Diploma</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Department</label>
+                                <input type="text" id="department" placeholder="Enter department">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Admission Year *</label>
+                                <input type="number" id="year" placeholder="Example: 2026" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Admission Date *</label>
+                                <input type="date" id="admissionDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>10th Percentage</label>
+                                <input type="number" id="tenth" placeholder="Enter percentage" step="0.01">
+                            </div>
+
+                            <div class="form-group">
+                                <label>12th Percentage</label>
+                                <input type="number" id="twelfth" placeholder="Enter percentage" step="0.01">
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="secondary-btn">Clear Form</button>
+                            <button type="submit" class="primary-btn">Submit Registration</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </section>
+
+
+            <!-- STUDENT RECORDS -->
+            <section id="students" class="page-section">
+
+                <div class="content-card">
+                    <h3>Student Records</h3>
+                    <p>View and manage registered students.</p>
+
+                    <div class="search-box">
+                        <input
+                            type="text"
+                            id="searchStudent"
+                            placeholder="Search by name or registration number..."
+                        >
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Registration No.</th>
+                                    <th>Student Name</th>
+                                    <th>Course</th>
+                                    <th>Mobile</th>
+                                    <th>Admission Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentTable">
+                                <tr>
+                                    <td colspan="6">No students registered yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADMISSION CANCELLATION -->
+            <section id="cancel" class="page-section">
+
+                <div class="content-card">
+                    <h3>Admission Cancellation</h3>
+
+                    <p>Search a student using their registration number.</p>
+
+                    <div class="search-box">
+                        <input
+                            type="text"
+                            id="cancelReg"
+                            placeholder="Enter Registration Number"
+                        >
+
+                        <button class="primary-btn" onclick="findStudent()">
+                            Search Student
+                        </button>
+                    </div>
+
+                    <div id="cancelResult"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CANCELLED STUDENTS -->
+            <section id="cancelled" class="page-section">
+
+                <div class="content-card">
+                    <h3>Cancelled Admission Records</h3>
+                    <p>List of students whose admissions have been cancelled.</p>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Registration No.</th>
+                                    <th>Student Name</th>
+                                    <th>Course</th>
+                                    <th>Cancellation Date</th>
+                                    <th>Reason</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="cancelledTable">
+                                <tr>
+                                    <td colspan="5">No cancelled records available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <p>© 2026 Sanaka Education Trust. All Rights Reserved.</p>
+                <p>Created by <strong>Satyam Kumar</strong></p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

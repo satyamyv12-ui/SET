@@ -1,0 +1,501 @@
+
+/* =================================
+   SANAKA EDUCATION TRUST
+   Student Management System
+   Created by Satyam Kumar
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f3f0;
+    color: #292929;
+    font-size: 14px;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #492c36;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    padding: 30px 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+
+.brand h2 {
+    font-size: 29px;
+    letter-spacing: 2px;
+    color: #e8c99b;
+    margin-bottom: 7px;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #e5d9dc;
+}
+
+.sidebar-menu {
+    padding: 25px 13px;
+}
+
+.nav-btn {
+    width: 100%;
+    display: block;
+    padding: 14px 15px;
+    margin-bottom: 7px;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #e9dfe2;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.nav-btn:hover {
+    background: #62414c;
+    color: white;
+}
+
+.nav-btn.active {
+    background: #e8c99b;
+    color: #492c36;
+    font-weight: bold;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    color: #d7c6cb;
+    font-size: 11px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 30px 25px;
+}
+
+.topbar {
+    min-height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dedbd7;
+    margin-bottom: 25px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+    color: #492c36;
+    margin-bottom: 5px;
+}
+
+.topbar p {
+    color: #77716e;
+    font-size: 12px;
+}
+
+.admin-info {
+    background: #eee5e2;
+    color: #492c36;
+    padding: 10px 17px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* PAGE SECTIONS */
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+    background: #ffffff;
+    border: 1px solid #e3dfda;
+    border-left: 5px solid #8b4d5e;
+    padding: 25px;
+    margin-bottom: 23px;
+}
+
+.welcome-section h2 {
+    font-size: 21px;
+    color: #492c36;
+    margin-bottom: 9px;
+}
+
+.welcome-section p {
+    color: #77716e;
+    line-height: 1.6;
+}
+
+/* DASHBOARD CARDS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 24px;
+    border: 1px solid #e3dfda;
+    border-top: 3px solid #8b4d5e;
+    border-radius: 3px;
+}
+
+.stat-card h3 {
+    font-size: 13px;
+    font-weight: normal;
+    color: #77716e;
+    margin-bottom: 15px;
+}
+
+.stat-card h1 {
+    font-size: 31px;
+    color: #492c36;
+}
+
+/* CONTENT CARDS */
+
+.content-card {
+    background: #ffffff;
+    border: 1px solid #e3dfda;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 3px;
+}
+
+.content-card h3 {
+    font-size: 19px;
+    color: #492c36;
+    margin-bottom: 9px;
+}
+
+.content-card > p {
+    color: #77716e;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+/* FORM */
+
+.form-heading {
+    font-size: 15px;
+    color: #8b4d5e;
+    border-bottom: 1px solid #e9e4df;
+    padding-bottom: 11px;
+    margin: 28px 0 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #46403e;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d9d3cd;
+    border-radius: 3px;
+    background: #fff;
+    color: #333;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #8b4d5e;
+    box-shadow: 0 0 0 2px rgba(139,77,94,0.10);
+}
+
+.form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* BUTTONS */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e9e4df;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 11px 19px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #754252;
+    color: #ffffff;
+}
+
+.primary-btn:hover {
+    background: #492c36;
+}
+
+.secondary-btn {
+    background: #e9e5e1;
+    color: #444;
+}
+
+.secondary-btn:hover {
+    background: #dcd5cf;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d9d3cd;
+    border-radius: 3px;
+    outline: none;
+    font-size: 13px;
+}
+
+.search-box input:focus {
+    border-color: #8b4d5e;
+}
+
+/* TABLE */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead {
+    background: #f0eae7;
+}
+
+th {
+    text-align: left;
+    padding: 14px 12px;
+    color: #492c36;
+    font-size: 12px;
+    border-bottom: 1px solid #ded7d2;
+}
+
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #eeeae6;
+    font-size: 12px;
+    color: #514b48;
+}
+
+tbody tr:hover {
+    background: #faf8f6;
+}
+
+/* ACTION BUTTONS */
+
+table button {
+    padding: 7px 10px;
+    margin: 2px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    background: #754252;
+    color: white;
+    font-size: 11px;
+}
+
+table button:hover {
+    background: #492c36;
+}
+
+/* CANCELLATION RESULT */
+
+#cancelResult {
+    margin-top: 20px;
+}
+
+#cancelResult .content-card {
+    background: #faf8f6;
+}
+
+/* FOOTER */
+
+.main-footer {
+    border-top: 1px solid #dedbd7;
+    margin-top: 30px;
+    padding: 20px 5px;
+    text-align: center;
+    color: #77716e;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.main-footer strong {
+    color: #754252;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        padding: 0 18px 20px;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .brand {
+        padding: 17px 20px;
+    }
+
+    .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+        padding: 12px;
+    }
+
+    .nav-btn {
+        margin: 0;
+        padding: 12px 8px;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 0 12px 18px;
+    }
+
+    .topbar {
+        min-height: 75px;
+    }
+
+    .topbar h2 {
+        font-size: 19px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .content-card {
+        padding: 16px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}
